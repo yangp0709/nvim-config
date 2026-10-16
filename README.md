@@ -39,7 +39,8 @@
 | --- | --- |
 | `lua/plugins/dashboard.lua` | Home screen: logo, menu, Shanghai art, your open PRs |
 | `lua/plugins/claudecode.lua` | Claude Code panel (`<space>ac`) opens at 40% width |
+| `lua/plugins/markdown.lua` | Turns off markdownlint's style warnings in Markdown files |
 | `lua/plugins/diffview.lua` | `<space>gv` branch changes vs main, `<space>gV` file history |
 | `lua/config/autocmds.lua` | File tree opens on the left when you open a file |
 | `lua/config/options.lua` | Soft-wrap long lines |
-| `lazyvim.json` | Enables LazyVim's Claude Code extra |
+| `lazyvim.json` | Enables LazyVim's Claude Code and Markdown extras (`<space>cp` previews Markdown in the browser) |
