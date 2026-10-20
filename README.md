@@ -37,9 +37,10 @@
 
 | Where | What |
 | --- | --- |
-| `lua/plugins/dashboard.lua` | Home screen: logo, menu, Shanghai art, your open PRs |
-| `lua/plugins/claudecode.lua` | Claude Code panel (`<space>ac`) opens at 40% width |
-| `lua/plugins/diffview.lua` | `<space>gv` branch changes vs main, `<space>gV` file history |
+| `lua/plugins/dashboard.lua` | Home screen: Hello! banner, menu (**See Changes** reviews the branch), Shanghai art, your open PRs |
+| `lua/plugins/review.lua` | `<space>gv` pick a branch and review its changes vs main (including uncommitted work in its worktree); `<space>gV` uncommitted changes split into Staged Changes / Changes like VS Code; paste a GitHub PR link into `<space>gv` to review someone else's PR; comment and copy notes for Claude |
+| `lua/plugins/bufferline.lua` | Tab bar always shown, so windows don't shift a row (which garbled Claude's panel) |
+| `lua/plugins/lazygit.lua` | lazygit (`<space>gg`) with less on screen: no command log or tips, and the box you're in grows |
 | `lua/config/autocmds.lua` | File tree opens on the left when you open a file |
 | `lua/config/options.lua` | Soft-wrap long lines |
 | `lazyvim.json` | Enables LazyVim's Claude Code and Markdown extras (`<space>cp` previews Markdown in the browser) |

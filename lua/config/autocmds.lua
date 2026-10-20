@@ -8,8 +8,8 @@
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
 -- IDE layout: the first time a real file is open in a session, show the file explorer on the left.
--- The cursor stays in your code. It doesn't open on the home screen, and if you close it (<leader>e)
--- it stays closed for the rest of the session.
+-- The cursor stays in your code. It doesn't open on the home screen or in a review, and if you close it
+-- (<leader>e) it stays closed for the rest of the session.
 local ide_explorer = vim.api.nvim_create_augroup("ide_explorer", { clear = true })
 
 local function open_explorer(buf)
@@ -22,6 +22,11 @@ local function open_explorer(buf)
   end
   if vim.o.diff or vim.tbl_contains({ "gitcommit", "gitrebase" }, vim.bo[buf].filetype) then
     return
+  end
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "codediff-explorer" then
+      return -- inside a review (<leader>gv), which has its own file list; wait for the next file you open
+    end
   end
   vim.api.nvim_clear_autocmds({ group = ide_explorer }) -- only once per session
   if #Snacks.picker.get({ source = "explorer" }) == 0 then
